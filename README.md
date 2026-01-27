@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>HTTP Microservices Communication with NestJS</title>
+  
 </head>
 <body>
 
@@ -321,14 +321,160 @@ Once HTTP is understood, switching to <strong>gRPC becomes easy</strong>.
 
 <hr />
 
-<h2>🛣️ Future Enhancements</h2>
+<!-- ===================== POSTMAN TESTING SECTION ===================== -->
+
+<hr />
+
+<h2>🧪 How to Test This Project Using Postman</h2>
+
+<p>
+Postman is used to test the HTTP communication between the microservices.
+In this project, Postman acts as the <strong>client</strong>.
+</p>
+
+<hr />
+
+<h3>✅ Step 1: Start Both Services</h3>
+
+<p>Make sure both services are running:</p>
 
 <ul>
-  <li>Convert HTTP communication to <strong>gRPC</strong></li>
-  <li>Add retry & timeout handling</li>
-  <li>Add API Gateway</li>
-  <li>Add Docker setup</li>
+  <li><strong>Notification Service</strong> → <code>http://localhost:3000</code></li>
+  <li><strong>User Service</strong> → <code>http://localhost:3001</code></li>
 </ul>
+
+<p>
+The <strong>Notification Service must be running first</strong>,
+because the User Service depends on it.
+</p>
+
+<hr />
+
+<h3>✅ Step 2: Open Postman</h3>
+
+<ul>
+  <li>Open <strong>Postman</strong></li>
+  <li>Click <strong>New</strong></li>
+  <li>Select <strong>HTTP Request</strong></li>
+</ul>
+
+<hr />
+
+<h3>✅ Step 3: Configure the Request</h3>
+
+<p><strong>Request Method:</strong></p>
+<pre>POST</pre>
+
+<p><strong>Request URL:</strong></p>
+<pre>http://localhost:3001/users</pre>
+
+<hr />
+
+<h3>✅ Step 4: Add Headers</h3>
+
+<p>Go to the <strong>Headers</strong> tab and add:</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Key</th>
+    <th>Value</th>
+  </tr>
+  <tr>
+    <td>Content-Type</td>
+    <td>application/json</td>
+  </tr>
+</table>
+
+<p>
+(Postman may auto-generate this header when JSON is selected.)
+</p>
+
+<hr />
+
+<h3>✅ Step 5: Add Request Body</h3>
+
+<ul>
+  <li>Go to the <strong>Body</strong> tab</li>
+  <li>Select <strong>raw</strong></li>
+  <li>Choose <strong>JSON</strong> from the dropdown</li>
+</ul>
+
+<p>Paste the following JSON:</p>
+
+<pre>
+{
+  "name": "Krishna",
+  "email": "krishna@test.com"
+}
+</pre>
+
+<hr />
+
+<h3>✅ Step 6: Send the Request</h3>
+
+<ul>
+  <li>Click the <strong>Send</strong> button</li>
+</ul>
+
+<p><strong>Expected Response:</strong></p>
+
+<pre>
+{
+  "message": "User created successfully"
+}
+</pre>
+
+<hr />
+
+<h3>🖥️ What Happens Internally</h3>
+
+<p>
+After clicking <strong>Send</strong>, the following happens:
+</p>
+
+<ol>
+  <li>Postman sends request to <strong>User Service</strong></li>
+  <li>User Service creates the user</li>
+  <li>User Service sends HTTP request to <strong>Notification Service</strong></li>
+  <li>Notification Service logs the notification</li>
+  <li>User Service returns response to Postman</li>
+</ol>
+
+<hr />
+
+<h3>🖨️ Console Logs You Should See</h3>
+
+<p><strong>User Service Console:</strong></p>
+
+<pre>
+User created: { name: 'Krishna', email: 'krishna@test.com' }
+</pre>
+
+<p><strong>Notification Service Console:</strong></p>
+
+<pre>
+Notification received: {
+  email: 'krishna@test.com',
+  message: 'Welcome to our app'
+}
+</pre>
+
+<hr />
+
+<h3>⚠️ Common Issues</h3>
+
+<ul>
+  <li>If you get a connection error, ensure both services are running</li>
+  <li>Check ports: <code>3001</code> for User Service, <code>3000</code> for Notification Service</li>
+  <li>Ensure <code>Content-Type</code> is set to <code>application/json</code></li>
+</ul>
+
+<p>
+If everything is correct, HTTP microservice communication is working successfully 🎉
+</p>
+
+<!-- ===================== END POSTMAN TESTING SECTION ===================== -->
+
 
 <hr />
 
@@ -360,3 +506,4 @@ Built for learning, clarity, and real-world understanding.
 
 </body>
 </html>
+
