@@ -1,15 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  
-</head>
-<body>
-
 <h1>🧩 HTTP Microservices Communication with NestJS</h1>
 
 <p>
-A simple mini project to <strong>understand how two microservices communicate using HTTP</strong> in a real-world way, built with <strong>NestJS</strong>.
+A small project that shows <strong>how two microservices communicate over HTTP</strong>, built with <strong>NestJS</strong>.
 </p>
 
 <p>
@@ -37,18 +29,18 @@ Client → User Service → Notification Service
 
 <hr />
 
-<h2>🎯 Intention of This Project</h2>
+<h2>🎯 Purpose of This Project</h2>
 
-<p>The main goal of this project is to:</p>
+<p>The main goals of this project are to:</p>
 
 <ul>
   <li>Understand <strong>microservice-to-microservice communication</strong></li>
   <li>Learn <strong>HTTP-based communication</strong> in NestJS</li>
   <li>See how one service <strong>depends on another service</strong></li>
-  <li>Prepare a strong foundation before moving to <strong>gRPC</strong></li>
+  <li>Build a strong foundation before moving to <strong>gRPC</strong></li>
 </ul>
 
-<p>This project avoids:</p>
+<p>This project leaves out:</p>
 
 <ul>
   <li>Databases</li>
@@ -57,7 +49,7 @@ Client → User Service → Notification Service
 </ul>
 
 <p>
-So you can focus <strong>only on communication</strong>.
+This lets you focus <strong>only on communication</strong>.
 </p>
 
 <hr />
@@ -86,11 +78,11 @@ POST /notify → Notification Service
 <h2>🔁 How HTTP Communication Works Between Microservices</h2>
 
 <ol>
-  <li>Client sends request to <strong>User Service</strong></li>
-  <li>User Service processes the request</li>
-  <li>User Service sends an HTTP request to <strong>Notification Service</strong></li>
-  <li>Notification Service responds</li>
-  <li>User Service returns final response to client</li>
+  <li>The client sends a request to the <strong>User Service</strong></li>
+  <li>The User Service processes the request</li>
+  <li>The User Service sends an HTTP request to the <strong>Notification Service</strong></li>
+  <li>The Notification Service responds</li>
+  <li>The User Service returns the final response to the client</li>
 </ol>
 
 <pre>
@@ -107,7 +99,7 @@ Notification Service (port 3000)
 
 <hr />
 
-<h2>🧱 Services & Ports</h2>
+<h2>🧱 Services and Ports</h2>
 
 <table border="1" cellpadding="8" cellspacing="0">
   <tr>
@@ -244,8 +236,8 @@ This project follows that exact idea.
   </tr>
   <tr>
     <td>Readability</td>
-    <td>Human readable</td>
-    <td>Not human readable</td>
+    <td>Human-readable</td>
+    <td>Not human-readable</td>
   </tr>
   <tr>
     <td>Tooling</td>
@@ -261,7 +253,7 @@ This project follows that exact idea.
 
 <hr />
 
-<h2>✅ Pros & Cons</h2>
+<h2>✅ Pros and Cons</h2>
 
 <h3>HTTP (REST)</h3>
 
@@ -302,7 +294,7 @@ This project follows that exact idea.
 <h2>🚀 Why This Project Uses HTTP First</h2>
 
 <p>
-Learning path matters.
+The order in which you learn things matters.
 </p>
 
 <p>
@@ -321,10 +313,6 @@ Once HTTP is understood, switching to <strong>gRPC becomes easy</strong>.
 
 <hr />
 
-<!-- ===================== POSTMAN TESTING SECTION ===================== -->
-
-<hr />
-
 <h2>🧪 How to Test This Project Using Postman</h2>
 
 <p>
@@ -336,7 +324,7 @@ In this project, Postman acts as the <strong>client</strong>.
 
 <h3>✅ Step 1: Start Both Services</h3>
 
-<p>Make sure both services are running:</p>
+<p>In each service folder, run <code>npm install</code> and then <code>npm run start:dev</code>. Make sure that both services are running:</p>
 
 <ul>
   <li><strong>Notification Service</strong> → <code>http://localhost:3000</code></li>
@@ -433,11 +421,11 @@ After clicking <strong>Send</strong>, the following happens:
 </p>
 
 <ol>
-  <li>Postman sends request to <strong>User Service</strong></li>
-  <li>User Service creates the user</li>
-  <li>User Service sends HTTP request to <strong>Notification Service</strong></li>
-  <li>Notification Service logs the notification</li>
-  <li>User Service returns response to Postman</li>
+  <li>Postman sends a request to the <strong>User Service</strong></li>
+  <li>The User Service creates the user</li>
+  <li>The User Service sends an HTTP request to the <strong>Notification Service</strong></li>
+  <li>The Notification Service logs the notification</li>
+  <li>The User Service returns the response to Postman</li>
 </ol>
 
 <hr />
@@ -464,13 +452,13 @@ Notification received: {
 <h3>⚠️ Common Issues</h3>
 
 <ul>
-  <li>If you get a connection error, ensure both services are running</li>
-  <li>Check ports: <code>3001</code> for User Service, <code>3000</code> for Notification Service</li>
+  <li>If you get a connection error, make sure that both services are running</li>
+  <li>Check the ports: <code>3001</code> for User Service, <code>3000</code> for Notification Service</li>
   <li>Ensure <code>Content-Type</code> is set to <code>application/json</code></li>
 </ul>
 
 <p>
-If everything is correct, HTTP microservice communication is working successfully 🎉
+If everything is correct, your microservices are now communicating over HTTP 🎉
 </p>
 
 <!-- ===================== END POSTMAN TESTING SECTION ===================== -->
@@ -503,7 +491,3 @@ They are about communication.</strong>
 <p>
 Built for learning, clarity, and real-world understanding.
 </p>
-
-</body>
-</html>
-
